@@ -70,18 +70,18 @@ function drawMole(
   type: MoleType
 ) {
   // Mole body
-  let bodyColor = '#808080'; // Gray
-  if (type === 'blue') bodyColor = '#4169e1';
   if (type === 'colorful') {
     // Create gradient for colorful mole
     const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
     gradient.addColorStop(0, '#ff69b4');
     gradient.addColorStop(0.5, '#00ff7f');
     gradient.addColorStop(1, '#ff4500');
-    bodyColor = gradient;
+    ctx.fillStyle = gradient;
+  } else {
+    let bodyColor = '#808080'; // Gray
+    if (type === 'blue') bodyColor = '#4169e1';
+    ctx.fillStyle = bodyColor;
   }
-
-  ctx.fillStyle = bodyColor;
   ctx.beginPath();
   ctx.arc(x, y, radius, 0, Math.PI * 2);
   ctx.fill();

@@ -21,8 +21,8 @@ interface WhackAMoleState {
   targetScore: number;
   timeLeft: number;
   moles: Mole[];
-  gameTimer: number | null;
-  moleTimer: number | null;
+  gameTimer: NodeJS.Timeout | null;
+  moleTimer: NodeJS.Timeout | null;
 
   // Actions
   initializeGame: () => void;
@@ -34,6 +34,7 @@ interface WhackAMoleState {
   hitMole: (index: number) => void;
   spawnMole: () => void;
   updateGame: () => void;
+  endLevel: () => void;
 }
 
 const MOLE_SPAWN_INTERVALS = {
@@ -48,7 +49,7 @@ const MOLE_SCORES = {
   colorful: 8
 };
 
-const MOLE_DISPLAY_TIME = 1500; // 1.5 seconds
+const MOLE_DISPLAY_TIME = 2500; // 2.5 seconds - slower display
 
 export const useWhackAMole = create<WhackAMoleState>()(
   subscribeWithSelector((set, get) => ({
@@ -107,11 +108,11 @@ export const useWhackAMole = create<WhackAMoleState>()(
         }
       }, 1000);
 
-      // Mole spawning timer
+      // Mole spawning timer - slower spawning
       const moleTimer = setInterval(() => {
         get().spawnMole();
         get().updateGame();
-      }, 500);
+      }, 800);
 
       set({ gameTimer, moleTimer });
     },
@@ -227,7 +228,7 @@ export const useWhackAMole = create<WhackAMoleState>()(
       // Update mole timers
       const newMoles = state.moles.map(mole => {
         if (mole.visible && mole.timeLeft > 0) {
-          const newTimeLeft = mole.timeLeft - 500; // Subtract 500ms
+          const newTimeLeft = mole.timeLeft - 800; // Subtract 800ms
           return {
             ...mole,
             timeLeft: newTimeLeft,
